@@ -1,0 +1,35 @@
+# ── Secrets ──────────────────────────────────────────────────
+.env
+*.env
+
+# ── Data ─────────────────────────────────────────────────────
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+*.whl
+
+# ── OS ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.Directory
+*.swp
+*.swo
+*~
+
+# ── IDE / Editor ────────────────────────────────────────────
+.vscode/
+.idea/
+*.iml
+.project
+.pydevproject
