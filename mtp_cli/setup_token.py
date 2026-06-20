@@ -9,7 +9,7 @@ SETUP_INSTRUCTIONS = """
 ║              MTP Tracker CLI — Setup Wizard                 ║
 ╚══════════════════════════════════════════════════════════════╝
 
-You need one thing to get started: your Walkable token URL.
+You need one thing to get started: your writable.site token URL.
 
 This URL is how the CLI authenticates with your account on writable.site.
 It looks like:
@@ -89,7 +89,7 @@ def run_setup():
     # Quick validation — does it look like a token URL?
     if "tokens/" not in token_url or "#secret=" not in token_url:
         print(
-            "That doesn't look like a Walkable token URL."
+            "That doesn't look like a writable.site token URL."
         )
         print("It should contain '/tokens/' and '#secret='.")
         again = input("Try again? (Y/n): ").strip().lower()

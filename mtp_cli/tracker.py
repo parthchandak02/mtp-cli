@@ -5,11 +5,11 @@ import sqlite3
 from datetime import datetime
 from pathlib import Path
 
-from .client import WalkableClient, STATUS_MAP, GOAL_NAMES, STATUS_REVERSE
+from .client import WritableClient, STATUS_MAP, GOAL_NAMES, STATUS_REVERSE
 
 
 class MTPTracker:
-    """Sync MTP data from Walkable into local SQLite."""
+    """Sync MTP data from writable.site into local SQLite."""
 
     def __init__(self, ws_url: str, token_url: str, db_path: str):
         self.ws_url = ws_url
@@ -20,7 +20,7 @@ class MTPTracker:
     # ── Connect + sync ──────────────────────────────────────────
 
     async def _connect(self):
-        self._client = WalkableClient(self.ws_url)
+        self._client = WritableClient(self.ws_url)
         await self._client.connect()
 
     async def _auth(self):
@@ -28,8 +28,8 @@ class MTPTracker:
         return result.get("user", {}).get("home", "?")
 
     async def sync(self):
-        """Pull all MTP data from Walkable into local SQLite."""
-        print("Connecting to Walkable...")
+        """Pull all MTP data from writable.site into local SQLite."""
+        print("Connecting to writable.site...")
         await self._connect()
         user_home = await self._auth()
         print(f"Authenticated as {user_home}")
@@ -223,7 +223,7 @@ class MTPTracker:
 
     async def complete_milestone(self, person_id, milestone_id, goal_num, date_str):
         """Mark a milestone complete via WebSocket, then verify."""
-        c = WalkableClient(self.ws_url)
+        c = WritableClient(self.ws_url)
         await c.connect()
         await c.rpc("useToken", self.token_url)
         await c.rpc("update", milestone_id, {"howDone": 2, "completedDate": date_str})
@@ -233,7 +233,7 @@ class MTPTracker:
 
     async def uncomplete_milestone(self, person_id, milestone_id, goal_num):
         """Mark a milestone as not done via WebSocket, then verify."""
-        c = WalkableClient(self.ws_url)
+        c = WritableClient(self.ws_url)
         await c.connect()
         await c.rpc("useToken", self.token_url)
         await c.rpc("update", milestone_id, {"howDone": 1, "completedDate": ""})
@@ -244,7 +244,7 @@ class MTPTracker:
     async def validate_token(self):
         """Test a token by connecting and authenticating. Returns (ok, message)."""
         try:
-            c = WalkableClient(self.ws_url)
+            c = WritableClient(self.ws_url)
             await c.connect()
             user = await c.rpc("useToken", self.token_url)
             await c.close()

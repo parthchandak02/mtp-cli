@@ -204,7 +204,7 @@ def cmd_validate(args):
 
 def main():
     p = argparse.ArgumentParser(
-        description="MTP Tracker CLI — Track MDI MTP milestones on Walkable."
+        description="MTP Tracker CLI — Track MDI MTP milestones on writable.site."
     )
     sub = p.add_subparsers(dest="cmd")
 

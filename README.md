@@ -1,6 +1,6 @@
 # mtp-cli
 
-CLI tool for tracking MDI Membership Training Program (MTP) milestones on [Walkable](https://writable.site) (writable.site). Syncs trainee data to a local SQLite cache and supports read, search, and write operations over the Walkable Datapages WebSocket protocol.
+CLI tool for tracking MDI Membership Training Program (MTP) milestones on writable.site. Syncs trainee data to a local SQLite cache and supports read, search, and write operations over the writable.site Datapages WebSocket protocol.
 
 ## Quick Start
 
@@ -25,7 +25,7 @@ mtp-cli complete "Raufi, Bruno" 13
 
 | Command | Description |
 |---------|-------------|
-| `setup` | First-time setup — guides you through finding your Walkable token |
+| `setup` | First-time setup — guides you through finding your writable.site token |
 | `validate` | Test your token and connection |
 | `sync` | Pull all trainees + milestones into local SQLite cache |
 | `list [--status N]` | List cached trainees (filter by status 1-5) |
@@ -37,7 +37,7 @@ mtp-cli complete "Raufi, Bruno" 13
 
 ## Setup
 
-The only thing you need is your **Walkable token URL**. This is the URL your browser uses to authenticate with the Walkable WebSocket API.
+The only thing you need is your **writable.site token URL**. This is the URL your browser uses to authenticate with the writable.site WebSocket API.
 
 The `mtp-cli setup` command opens your browser to writable.site and guides you step by step:
 
@@ -61,7 +61,7 @@ WRITABLE_TOKEN_URL=https://writable.site/u/yourname/tokens/yourid#secret=yoursec
 Optional overrides:
 
 ```env
-# Different Walkable instance (default: wss://b2.writable.site/_API)
+# Different writable.site instance (default: wss://b2.writable.site/_API)
 WRITABLE_WS_URL=wss://b2.writable.site/_API
 
 # Cache location (default: ~/.mtp-cli/mtp.db)
@@ -70,7 +70,7 @@ MTP_DB_PATH=~/.mtp-cli/mtp.db
 
 ## How it works
 
-- **Protocol**: Walkable's Datapages API v0.0 over WebSocket (`wss://b2.writable.site/_API`)
+- **Protocol**: writable.site's Datapages API v0.0 over WebSocket (`wss://b2.writable.site/_API`)
 - **Auth**: Token URL authentication via `useToken` RPC
 - **Data**: Two page types — trainees (people) and milestones (goals per person)
 - **Cache**: Local SQLite with WAL mode, updated via `sync`

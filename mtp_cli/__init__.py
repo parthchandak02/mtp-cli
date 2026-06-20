@@ -1,4 +1,4 @@
-"""MTP Tracker CLI — Track MDI Membership Training Program milestones on Walkable."""
+"""MTP Tracker CLI — Track MDI Membership Training Program milestones on writable.site."""
 
 from .cli import main
 

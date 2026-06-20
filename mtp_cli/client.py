@@ -1,4 +1,4 @@
-"""Walkable WebSocket protocol client (Datapages API v0.0)."""
+"""WebSocket protocol client for writable.site Datapages API v0.0."""
 
 import json
 import asyncio
@@ -40,8 +40,8 @@ GOAL_NAMES = {
 }
 
 
-class WalkableClient:
-    """Connect to a Walkable Datapages WebSocket and issue RPC calls."""
+class WritableClient:
+    """Connect to a writable.site Datapages WebSocket and issue RPC calls."""
 
     def __init__(self, ws_url):
         self.ws_url = ws_url
